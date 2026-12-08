@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Danh sách giao dịch nhà đất')}"></head>
+<body>
+<main class="page-wrapper">
+    <h1 class="page-title">Danh sách giao dịch nhà đất</h1>
+
+    <div class="toolbar-row">
+        <a th:href="@{/giao-dich/them-moi}" class="btn btn-add-new">Thêm mới</a>
+
+        <form th:action="@{/giao-dich}" method="get" class="search-form" role="search">
+            <select name="loaiDichVu" class="form-select search-select" aria-label="Loại dịch vụ">
+                <option value="" th:selected="${#strings.isEmpty(loaiDichVu)}">Tất cả</option>
+                <option th:each="loai : ${loaiDichVuList}"
+                        th:value="${loai}"
+                        th:text="${loai}"
+                        th:selected="${loai == loaiDichVu}">
+                </option>
+            </select>
+
+            <input type="text"
+                   name="tenKhachHang"
+                   class="form-control search-input"
+                   placeholder="Tên khách hàng"
+                   aria-label="Tên khách hàng"
+                   th:value="${tenKhachHang}">
+
+            <button type="submit" class="btn btn-search">Tìm kiếm</button>
+            <a th:if="${isSearching}" th:href="@{/giao-dich}" class="btn btn-reset-search">Làm mới</a>
+        </form>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+    </div>
+
+    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <span th:text="${errorMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+    </div>
+
+    <div class="transaction-table-wrap">
+        <div class="table-responsive">
+            <table class="table table-bordered transaction-table">
+                <thead>
+                <tr>
+                    <th scope="col">Mã giao dịch</th>
+                    <th scope="col">Tên khách hàng</th>
+                    <th scope="col">Ngày giao dịch</th>
+                    <th scope="col">Loại dịch vụ</th>
+                    <th scope="col">Đơn giá (VND/m²)</th>
+                    <th scope="col">Diện tích (m²)</th>
+                    <th scope="col">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(danhSachGiaoDich)}">
+                    <td colspan="7" class="empty-state-cell"
+                        th:text="${isSearching} ? 'Không tìm thấy giao dịch phù hợp.' : 'Chưa có giao dịch nào.'">
+                        Chưa có giao dịch nào.
+                    </td>
+                </tr>
+                <tr th:each="gd : ${danhSachGiaoDich}">
+                    <td th:text="${gd.maGiaoDich}"></td>
+                    <td th:text="${gd.khachHang.tenKhachHang}"></td>
+                    <td th:text="${#temporals.format(gd.ngayGiaoDich, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${gd.loaiDichVu}"></td>
+                    <td th:text="${#numbers.formatDecimal(gd.donGia, 1, 'POINT', 0, 'COMMA')}"></td>
+                    <td th:text="${gd.dienTich % 1 == 0 ? #numbers.formatInteger(gd.dienTich, 1) : gd.dienTich}"></td>
+                    <td>
+                        <a th:href="@{/giao-dich/{id}(id=${gd.maGiaoDich})}" class="detail-link">Chi tiết</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

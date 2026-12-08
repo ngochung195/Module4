@@ -1,0 +1,125 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-08T10:47:45.411+07:00  INFO 13556 --- [real-estate-management] [           main] c.c.realestate.RealEstateApplication     : Starting RealEstateApplication v0.0.1-SNAPSHOT using Java 17.0.17 with PID 13556 (D:\CodeGym\Module4\ThiKTModule\target\real-estate-management-0.0.1-SNAPSHOT.jar started by MHC in D:\CodeGym\Module4\ThiKTModule)
+2026-12-08T10:47:45.414+07:00  INFO 13556 --- [real-estate-management] [           main] c.c.realestate.RealEstateApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T10:47:46.117+07:00  INFO 13556 --- [real-estate-management] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T10:47:46.191+07:00  INFO 13556 --- [real-estate-management] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 56 ms. Found 2 JPA repository interfaces.
+2026-12-08T10:47:46.795+07:00  INFO 13556 --- [real-estate-management] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8089 (http)
+2026-12-08T10:47:46.802+07:00  INFO 13556 --- [real-estate-management] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-08T10:47:46.802+07:00  INFO 13556 --- [real-estate-management] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-08T10:47:46.833+07:00  INFO 13556 --- [real-estate-management] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-08T10:47:46.833+07:00  INFO 13556 --- [real-estate-management] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1374 ms
+2026-12-08T10:47:46.988+07:00  INFO 13556 --- [real-estate-management] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-08T10:47:47.041+07:00  INFO 13556 --- [real-estate-management] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-08T10:47:47.090+07:00  INFO 13556 --- [real-estate-management] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-08T10:47:47.404+07:00  INFO 13556 --- [real-estate-management] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T10:47:47.436+07:00  INFO 13556 --- [real-estate-management] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08T10:47:47.613+07:00  INFO 13556 --- [real-estate-management] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@c497a55
+2026-12-08T10:47:47.619+07:00  INFO 13556 --- [real-estate-management] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08T10:47:48.721+07:00  INFO 13556 --- [real-estate-management] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T10:47:48.794+07:00  INFO 13556 --- [real-estate-management] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T10:47:49.158+07:00  INFO 13556 --- [real-estate-management] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-08T10:47:50.387+07:00  INFO 13556 --- [real-estate-management] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8089 (http) with context path '/'
+2026-12-08T10:47:50.402+07:00  INFO 13556 --- [real-estate-management] [           main] c.c.realestate.RealEstateApplication     : Started RealEstateApplication in 5.403 seconds (process running for 5.805)
+Hibernate: 
+    select
+        count(*) 
+    from
+        khach_hang kh1_0
+2026-12-08T10:47:50.824+07:00  INFO 13556 --- [real-estate-management] [nio-8089-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-08T10:47:50.824+07:00  INFO 13556 --- [real-estate-management] [nio-8089-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-08T10:47:50.824+07:00  INFO 13556 --- [real-estate-management] [nio-8089-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+Hibernate: 
+    select
+        gd1_0.ma_giao_dich,
+        gd1_0.dien_tich,
+        gd1_0.don_gia,
+        gd1_0.ma_khach_hang,
+        kh1_0.ma_khach_hang,
+        kh1_0.email,
+        kh1_0.so_dien_thoai,
+        kh1_0.ten_khach_hang,
+        gd1_0.loai_dich_vu,
+        gd1_0.ngay_giao_dich 
+    from
+        giao_dich gd1_0 
+    join
+        khach_hang kh1_0 
+            on kh1_0.ma_khach_hang=gd1_0.ma_khach_hang 
+    order by
+        gd1_0.ma_giao_dich
+Hibernate: 
+    select
+        gd1_0.ma_giao_dich,
+        gd1_0.dien_tich,
+        gd1_0.don_gia,
+        gd1_0.ma_khach_hang,
+        kh1_0.ma_khach_hang,
+        kh1_0.email,
+        kh1_0.so_dien_thoai,
+        kh1_0.ten_khach_hang,
+        gd1_0.loai_dich_vu,
+        gd1_0.ngay_giao_dich 
+    from
+        giao_dich gd1_0 
+    join
+        khach_hang kh1_0 
+            on kh1_0.ma_khach_hang=gd1_0.ma_khach_hang 
+    order by
+        gd1_0.ma_giao_dich
+Hibernate: 
+    select
+        kh1_0.ma_khach_hang,
+        kh1_0.email,
+        kh1_0.so_dien_thoai,
+        kh1_0.ten_khach_hang 
+    from
+        khach_hang kh1_0 
+    order by
+        kh1_0.ten_khach_hang
+Hibernate: 
+    select
+        gd1_0.ma_giao_dich,
+        gd1_0.dien_tich,
+        gd1_0.don_gia,
+        gd1_0.ma_khach_hang,
+        kh1_0.ma_khach_hang,
+        kh1_0.email,
+        kh1_0.so_dien_thoai,
+        kh1_0.ten_khach_hang,
+        gd1_0.loai_dich_vu,
+        gd1_0.ngay_giao_dich 
+    from
+        giao_dich gd1_0 
+    join
+        khach_hang kh1_0 
+            on kh1_0.ma_khach_hang=gd1_0.ma_khach_hang 
+    where
+        gd1_0.ma_giao_dich=?
+Hibernate: 
+    select
+        gd1_0.ma_giao_dich,
+        gd1_0.dien_tich,
+        gd1_0.don_gia,
+        gd1_0.ma_khach_hang,
+        kh1_0.ma_khach_hang,
+        kh1_0.email,
+        kh1_0.so_dien_thoai,
+        kh1_0.ten_khach_hang,
+        gd1_0.loai_dich_vu,
+        gd1_0.ngay_giao_dich 
+    from
+        giao_dich gd1_0 
+    join
+        khach_hang kh1_0 
+            on kh1_0.ma_khach_hang=gd1_0.ma_khach_hang 
+    where
+        gd1_0.ma_giao_dich=?

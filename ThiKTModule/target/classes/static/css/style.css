@@ -1,0 +1,513 @@
+:root {
+    --page-bg: #f8fafc;
+    --surface-bg: #ffffff;
+    --title-color: #0f172a;
+    --text-color: #1e293b;
+    --label-color: #475569;
+    --border-color: #e2e8f0;
+    --input-border: #cbd5e1;
+    --surface-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --focus-ring: 0 0 0 0.2rem rgba(37, 99, 235, 0.22);
+
+    --btn-add-bg: #2e9e4f;
+    --btn-add-hover: #248440;
+    --btn-add-active: #1e6f35;
+
+    --btn-search-bg: #246eb9;
+    --btn-search-hover: #1d5a99;
+    --btn-search-active: #17497d;
+
+    --btn-primary-bg: #0d6efd;
+    --btn-primary-hover: #0b5ed7;
+    --btn-primary-active: #0a58ca;
+
+    --btn-cancel-bg: #64748b;
+    --btn-cancel-hover: #475569;
+    --btn-cancel-active: #334155;
+
+    --btn-delete-bg: #f59e0b;
+    --btn-delete-hover: #d97706;
+    --btn-delete-active: #b45309;
+
+    --link-detail-color: #dc2626;
+    --link-detail-hover: #b91c1c;
+    --error-color: #dc2626;
+}
+
+body {
+    background-color: var(--page-bg);
+    color: var(--text-color);
+    font-family: "Be Vietnam Pro", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+.btn,
+a,
+.form-check-input,
+.form-check-label {
+    cursor: pointer;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Màn hình danh sách giao dịch */
+.page-wrapper {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3.25rem;
+}
+
+.page-title {
+    font-size: 1.95rem;
+    font-weight: 500;
+    color: var(--title-color);
+    margin-bottom: 1.35rem;
+    letter-spacing: -0.015em;
+}
+
+.toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-add-new {
+    background-color: var(--btn-add-bg);
+    border-color: var(--btn-add-bg);
+    color: #ffffff;
+    min-width: 150px;
+    min-height: 40px;
+    padding: 0.48rem 1.25rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-add-new:hover,
+.btn-add-new:focus {
+    background-color: var(--btn-add-hover);
+    border-color: var(--btn-add-hover);
+    color: #ffffff;
+}
+
+.btn-add-new:active {
+    background-color: var(--btn-add-active);
+    border-color: var(--btn-add-active);
+    color: #ffffff;
+}
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.search-select {
+    width: 215px;
+    min-height: 40px;
+    border-color: var(--input-border);
+    border-radius: 6px;
+    color: var(--text-color);
+    background-color: var(--surface-bg);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.search-input {
+    width: 205px;
+    min-height: 40px;
+    border-color: var(--input-border);
+    border-radius: 6px;
+    color: var(--text-color);
+    background-color: var(--surface-bg);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.search-select:focus,
+.search-input:focus {
+    border-color: var(--btn-search-bg);
+    box-shadow: var(--focus-ring);
+}
+
+.btn-search {
+    background-color: var(--btn-search-bg);
+    border-color: var(--btn-search-bg);
+    color: #ffffff;
+    min-width: 112px;
+    min-height: 40px;
+    padding: 0.48rem 1.05rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.btn-search:hover,
+.btn-search:focus {
+    background-color: var(--btn-search-hover);
+    border-color: var(--btn-search-hover);
+    color: #ffffff;
+}
+
+.btn-search:active {
+    background-color: var(--btn-search-active);
+    border-color: var(--btn-search-active);
+    color: #ffffff;
+}
+
+.btn-reset-search {
+    background-color: var(--surface-bg);
+    border-color: var(--input-border);
+    color: var(--label-color);
+    min-height: 40px;
+    padding: 0.48rem 0.95rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn-reset-search:hover,
+.btn-reset-search:focus {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+    color: var(--title-color);
+}
+
+.transaction-table-wrap {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: var(--surface-shadow);
+    overflow: hidden;
+}
+
+.transaction-table {
+    margin-bottom: 0;
+    border-color: var(--border-color);
+    font-variant-numeric: tabular-nums;
+}
+
+.transaction-table thead th {
+    background-color: #f1f5f9;
+    color: var(--title-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.85rem 0.95rem;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.transaction-table tbody td {
+    padding: 0.82rem 0.95rem;
+    vertical-align: middle;
+    color: var(--text-color);
+    font-size: 0.92rem;
+    transition: background-color 150ms ease;
+}
+
+.transaction-table tbody tr:hover td {
+    background-color: #f8fafc;
+}
+
+.detail-link {
+    color: var(--link-detail-color);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.2rem 0.35rem;
+    border-radius: 4px;
+    transition: color 150ms ease, background-color 150ms ease;
+}
+
+.detail-link:hover,
+.detail-link:focus {
+    color: var(--link-detail-hover);
+    background-color: #fef2f2;
+    text-decoration: underline;
+}
+
+.transaction-table tbody td.empty-state-cell {
+    padding: 2.25rem 1rem;
+    text-align: center;
+    color: var(--label-color);
+    font-style: italic;
+}
+
+/* Màn hình thêm mới giao dịch */
+.form-page-wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3.25rem;
+}
+
+.form-page-title {
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--title-color);
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: -0.015em;
+}
+
+.transaction-form-box {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--surface-shadow);
+    padding: 2.15rem 2.35rem 2.35rem;
+}
+
+.form-field-label {
+    color: var(--label-color);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding-top: 0.5rem;
+}
+
+.transaction-form-box .form-control,
+.transaction-form-box .form-select {
+    min-height: 42px;
+    border-color: var(--input-border);
+    border-radius: 6px;
+    padding: 0.5rem 0.78rem;
+    color: var(--text-color);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.transaction-form-box .form-control:focus,
+.transaction-form-box .form-select:focus {
+    border-color: var(--btn-primary-bg);
+    box-shadow: var(--focus-ring);
+}
+
+.radio-group-inline {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    padding-top: 0.5rem;
+}
+
+.radio-group-inline .form-check {
+    margin-bottom: 0;
+}
+
+.radio-group-inline .form-check-label {
+    color: var(--text-color);
+}
+
+.field-error-text {
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 0.3rem;
+}
+
+.form-actions-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.75rem;
+    margin-top: 1.85rem;
+    padding-left: 15%;
+}
+
+.btn-save {
+    background-color: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    color: #ffffff;
+    min-width: 100px;
+    min-height: 42px;
+    padding: 0.5rem 1.35rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.btn-save:hover,
+.btn-save:focus {
+    background-color: var(--btn-primary-hover);
+    border-color: var(--btn-primary-hover);
+    color: #ffffff;
+}
+
+.btn-save:active {
+    background-color: var(--btn-primary-active);
+    border-color: var(--btn-primary-active);
+    color: #ffffff;
+}
+
+.btn-cancel {
+    background-color: var(--btn-cancel-bg);
+    border-color: var(--btn-cancel-bg);
+    color: #ffffff;
+    min-width: 100px;
+    min-height: 42px;
+    padding: 0.5rem 1.35rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.btn-cancel:hover,
+.btn-cancel:focus {
+    background-color: var(--btn-cancel-hover);
+    border-color: var(--btn-cancel-hover);
+    color: #ffffff;
+}
+
+.btn-cancel:active {
+    background-color: var(--btn-cancel-active);
+    border-color: var(--btn-cancel-active);
+    color: #ffffff;
+}
+
+/* Màn hình chi tiết giao dịch */
+.detail-page-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3.25rem;
+}
+
+.detail-box {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--surface-shadow);
+    padding: 2.15rem 2.5rem 2.35rem;
+}
+
+.detail-row {
+    padding: 0.78rem 0;
+    align-items: baseline;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.detail-row:last-of-type {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: var(--label-color);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.detail-value {
+    color: var(--title-color);
+    font-size: 0.96rem;
+    font-weight: 400;
+    word-break: break-word;
+    font-variant-numeric: tabular-nums;
+}
+
+.detail-actions-row {
+    margin-top: 1.75rem;
+}
+
+.btn-delete-action {
+    background-color: var(--btn-delete-bg);
+    border-color: var(--btn-delete-bg);
+    color: var(--title-color);
+    min-width: 112px;
+    min-height: 42px;
+    padding: 0.5rem 1.3rem;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.btn-delete-action:hover,
+.btn-delete-action:focus {
+    background-color: var(--btn-delete-hover);
+    border-color: var(--btn-delete-hover);
+    color: var(--title-color);
+}
+
+.btn-delete-action:active {
+    background-color: var(--btn-delete-active);
+    border-color: var(--btn-delete-active);
+    color: #ffffff;
+}
+
+.btn-back-action {
+    background-color: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    color: #ffffff;
+    min-width: 112px;
+    min-height: 42px;
+    padding: 0.5rem 1.3rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.btn-back-action:hover,
+.btn-back-action:focus {
+    background-color: var(--btn-primary-hover);
+    border-color: var(--btn-primary-hover);
+    color: #ffffff;
+}
+
+.btn-back-action:active {
+    background-color: var(--btn-primary-active);
+    border-color: var(--btn-primary-active);
+    color: #ffffff;
+}
+
+.not-found-box {
+    text-align: center;
+    padding: 1.25rem 0.5rem;
+}
+
+@media (max-width: 767.98px) {
+    .page-wrapper,
+    .form-page-wrapper,
+    .detail-page-wrapper {
+        padding: 1.5rem 0.85rem 2rem;
+    }
+
+    .page-title,
+    .form-page-title {
+        font-size: 1.55rem;
+    }
+
+    .transaction-form-box,
+    .detail-box {
+        padding: 1.4rem 1.15rem 1.6rem;
+    }
+
+    .toolbar-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-add-new,
+    .search-form,
+    .search-select,
+    .search-input,
+    .btn-search,
+    .btn-reset-search {
+        width: 100%;
+    }
+
+    .form-actions-row {
+        padding-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms;
+        animation-duration: 0.01ms;
+    }
+}

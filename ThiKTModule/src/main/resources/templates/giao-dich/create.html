@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Thêm mới giao dịch')}"></head>
+<body>
+<main class="form-page-wrapper">
+    <div class="transaction-form-box">
+        <h1 class="form-page-title">Thêm mới giao dịch</h1>
+
+        <div th:if="${errorMessage}" class="alert alert-danger" role="alert" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/giao-dich/them-moi}" th:object="${giaoDichDto}" method="post" novalidate>
+            <div class="row mb-3 align-items-start">
+                <label for="maGiaoDich" class="col-sm-4 col-form-label form-field-label">Mã giao dịch</label>
+                <div class="col-sm-8">
+                    <input type="text"
+                           id="maGiaoDich"
+                           th:field="*{maGiaoDich}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('maGiaoDich')} ? 'is-invalid'"
+                           placeholder="MGD-XXXX">
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('maGiaoDich')}"
+                         th:errors="*{maGiaoDich}"></div>
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-start">
+                <label for="maKhachHang" class="col-sm-4 col-form-label form-field-label">Tên khách hàng</label>
+                <div class="col-sm-8">
+                    <select id="maKhachHang"
+                            th:field="*{maKhachHang}"
+                            class="form-select"
+                            th:classappend="${#fields.hasErrors('maKhachHang')} ? 'is-invalid'">
+                        <option value="">Chọn khách hàng</option>
+                        <option th:each="kh : ${danhSachKhachHang}"
+                                th:value="${kh.maKhachHang}"
+                                th:text="${kh.tenKhachHang}">
+                        </option>
+                    </select>
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('maKhachHang')}"
+                         th:errors="*{maKhachHang}"></div>
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-start">
+                <span class="col-sm-4 col-form-label form-field-label">Loại bất động sản</span>
+                <div class="col-sm-8">
+                    <div class="radio-group-inline">
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   id="loaiDat"
+                                   th:field="*{loaiDichVu}"
+                                   value="Đất">
+                            <label class="form-check-label" for="loaiDat">Đất</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="radio"
+                                   id="loaiNhaDat"
+                                   th:field="*{loaiDichVu}"
+                                   value="Nhà và đất">
+                            <label class="form-check-label" for="loaiNhaDat">Nhà đất</label>
+                        </div>
+                    </div>
+                    <div class="field-error-text"
+                         th:if="${#fields.hasErrors('loaiDichVu')}"
+                         th:errors="*{loaiDichVu}"></div>
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-start">
+                <label for="ngayGiaoDich" class="col-sm-4 col-form-label form-field-label">Ngày giao dịch</label>
+                <div class="col-sm-8">
+                    <input type="date"
+                           id="ngayGiaoDich"
+                           th:field="*{ngayGiaoDich}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('ngayGiaoDich')} ? 'is-invalid'">
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('ngayGiaoDich')}"
+                         th:errors="*{ngayGiaoDich}"></div>
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-start">
+                <label for="donGia" class="col-sm-4 col-form-label form-field-label">Đơn giá (VND)</label>
+                <div class="col-sm-8">
+                    <input type="number"
+                           id="donGia"
+                           th:field="*{donGia}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('donGia')} ? 'is-invalid'"
+                           step="any">
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('donGia')}"
+                         th:errors="*{donGia}"></div>
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-start">
+                <label for="dienTich" class="col-sm-4 col-form-label form-field-label">Diện tích (m²)</label>
+                <div class="col-sm-8">
+                    <input type="number"
+                           id="dienTich"
+                           th:field="*{dienTich}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('dienTich')} ? 'is-invalid'"
+                           step="any">
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('dienTich')}"
+                         th:errors="*{dienTich}"></div>
+                </div>
+            </div>
+
+            <div class="form-actions-row">
+                <button type="submit" class="btn btn-save">Lưu</button>
+                <a th:href="@{/giao-dich}" class="btn btn-cancel">Hủy</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
